@@ -1,0 +1,24 @@
+/* Правки вёрстки под заказчика. Подключается после style-prod.css и palette.css.
+   Если сайт пересоберут заново, эту строку подключения вернут вручную. */
+
+/* Блок «Посчитаем ваш дом»: главная кнопка – во всю ширину,
+   WhatsApp и Telegram – рядом, равными долями под ней */
+.s-contacts__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+.s-contacts__actions .s-btn {
+  justify-content: center;
+  text-align: center;
+  min-height: 48px;
+}
+.s-contacts__actions .s-btn:first-child {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+@media (max-width: 360px) {
+  .s-contacts__actions .s-btn { font-size: .84rem; padding: 0 .7em; }
+}
